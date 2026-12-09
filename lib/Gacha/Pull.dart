@@ -8,15 +8,15 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../Cartes/Card.dart' as game_cards;
 import '../Cartes/card_data.dart';
 
-class _PullState extends State<Gachapage>{
+class Pull{
   late  List<GameCardData> cardsPulled = [];
   final Random randomNum = Random();
   late Future<List<GameCardData>> _cardsFuture;
   late int pulledCard;
   bool isPulling = false;
 
-  void initState() {
-    super.initState();
+  Pull() {
+    // super.initState();
     _cardsFuture = _loadCards();
   }
 
@@ -32,10 +32,7 @@ class _PullState extends State<Gachapage>{
   }
 
   void _reloadCards() {
-    setState(() {
-      cardsPulled.clear();
       _cardsFuture = _loadCards();
-    });
   }
 
 
