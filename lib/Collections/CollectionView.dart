@@ -14,7 +14,7 @@ class Collectionview extends StatelessWidget {
         ),
         title: const Text('Collection'),
       ),
-      body: const Center(child: Scaffold()),
+      body: Text("Collection View"),
     );
   }
 }

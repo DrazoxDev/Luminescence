@@ -11,6 +11,7 @@ import 'package:luminescence/Missions/QuestsPage.dart';
 import 'package:luminescence/User/ProfilPage.dart';
 import 'package:luminescence/User/SettingsPage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:window_manager/window_manager.dart';
 
 // void main() {
 //   runApp(const MainApp());
@@ -20,6 +21,17 @@ Future<void> main() async {
     url: 'https://hcipjhebepaaeqxordxj.supabase.co',
     publishableKey: 'sb_publishable_nqIJ_feh-ZZ-KTqXMktykQ_vaP1uY0K',
   );
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final window = WindowManager.instance.getCurrent()!;
+
+  window.titleBarStyle = TitleBarStyle.hidden; // enlève la barre de titre
+  window.isFullScreen = true; // d'abord le plein écran
+  window.isResizable = false; // puis on bloque le redimensionnement
+  window.isMaximizable = false;
+  window.isMinimizable = false;
+  window.show();
+  window.focus();
   runApp(MainApp());
 }
 
