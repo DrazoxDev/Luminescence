@@ -3,7 +3,18 @@ import 'package:flutter/material.dart';
 class Gachapage extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
-    return Text("Gacha Page");
-    //throw UnimplementedError();
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          tooltip: 'Retour au menu',
+          onPressed: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+          },
+        ),
+        title: const Text('Invoquer'),
+      ),
+      body: const Center(child: Text("Gacha Page")),
+    );
   } 
 }
