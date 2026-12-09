@@ -1,24 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:luminescence/Cartes/card_data.dart';
+
 import 'Pull.dart';
 
-class Gachapage extends StatefulWidget{
+class Gachapage extends StatefulWidget {
   const Gachapage({super.key});
   @override
   State<Gachapage> createState() => _GachapageState();
 }
 
 class _GachapageState extends State<Gachapage> {
-final Pull pull = Pull();
-var cardsPull;
+  final Pull pull = Pull();
+  var cardsPull;
   List<GameCardData> cardsPulled = [];
 
-  Future<List<GameCardData>> onPullCards(int number) async{
-     List<GameCardData> cards = await pull.pullCards(number);
-     return cards;
+  // Future<List<GameCardData>> onPullCards(int number) async {
+  //   List<GameCardData> cards = await pull.pullCards(number);
+  //   return cards;
+  // }
+  Future<void> onPullCards(int number) async {
+    List<GameCardData> cards = await pull.pullCards(number);
+    cardsPulled = cards;
+    print(cardsPulled);
   }
+
   @override
-  
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
