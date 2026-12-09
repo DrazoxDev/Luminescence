@@ -25,29 +25,28 @@ class Gachapage extends StatelessWidget {
             padding: EdgeInsets.all(10),
             child: Column(
               children: [
-                Expanded(
-                  child: Container(
-                    width: double.infinity,
-                    height: double.infinity,
-                    decoration: BoxDecoration(
-                      color: Colors.amber,
-                      border: Border.all(color: Colors.black, width: 2),
-                    ),
-                    padding: EdgeInsets.all(10),
-                    child: Text("Explication de ce qu'il y a à tirer"),
-                  ),
+                Image.asset(
+                  'lib/assets/images/bosster_defaut.png',
+                  width: 300,
+                  height: 500,
+                  fit: BoxFit.contain,
                 ),
-                Row(
-                  children: [
-                    ElevatedButton(
-                      onPressed: () {},
-                      child: Text("Tirer une carte"),
+                Center(
+                  child: Container(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        ElevatedButton(
+                          onPressed: () {},
+                          child: Text("Tirer une carte"),
+                        ),
+                        ElevatedButton(
+                          onPressed: () {},
+                          child: Text("Tirer 10 cartes"),
+                        ),
+                      ],
                     ),
-                    ElevatedButton(
-                      onPressed: () {},
-                      child: Text("Tirer 10 cartes"),
-                    ),
-                  ],
+                  ),
                 ),
               ],
             ),
