@@ -49,131 +49,128 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        floatingActionButton: FloatingActionButton.extended(
-          onPressed: () => Navigator.pushNamed(context, '/pagetest'),
-          icon: const Icon(Icons.storage),
-          label: const Text('Tester la base'),
-        ),
-        body: Container(
-          padding: EdgeInsets.all(10),
-          child: LayoutGrid(
-            areas: '''
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => Navigator.pushNamed(context, '/pagetest'),
+        icon: const Icon(Icons.storage),
+        label: const Text('Tester la base'),
+      ),
+      body: Container(
+        padding: EdgeInsets.all(10),
+        child: LayoutGrid(
+          areas: '''
               cards   cards   cards   profil  profil
               gacha   gacha   fight   fight   fight
               gacha   gacha   fight   fight   fight
               quests  quests  quests  quests  param
             ''',
-            columnSizes: [1.fr, 1.fr, 1.fr, 1.fr, 1.fr],
-            rowSizes: [1.fr, 1.fr, 1.fr, 1.fr],
-            columnGap: 10,
-            rowGap: 10,
-            children: [
-              InkWell(
-                child: Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: Colors.green,
-                  ),
-                  child: Text('Invoquer une carte', style: Appstyle.menuTitre),
+          columnSizes: [1.fr, 1.fr, 1.fr, 1.fr, 1.fr],
+          rowSizes: [1.fr, 1.fr, 1.fr, 1.fr],
+          columnGap: 10,
+          rowGap: 10,
+          children: [
+            InkWell(
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: Colors.green,
                 ),
-                onTap: () {
-                  Navigator.pushNamed(context, '/gacha');
-                  print("Tapped on Gacha");
-                },
-              ).inGridArea('gacha'),
-              InkWell(
-                child: Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: Colors.yellow,
-                  ),
-                  child: Text(
-                    'Participer à un combat',
-                    style: Appstyle.menuTitre,
-                  ),
+                child: Text('Invoquer une carte', style: Appstyle.menuTitre),
+              ),
+              onTap: () {
+                Navigator.pushNamed(context, '/gacha');
+                print("Tapped on Gacha");
+              },
+            ).inGridArea('gacha'),
+            InkWell(
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: Colors.yellow,
                 ),
-                onTap: () {
-                  Navigator.pushNamed(context, '/fights');
-                  print("Tapped on Fight");
-                },
-              ).inGridArea('fight'),
+                child: Text(
+                  'Participer à un combat',
+                  style: Appstyle.menuTitre,
+                ),
+              ),
+              onTap: () {
+                Navigator.pushNamed(context, '/fights');
+                print("Tapped on Fight");
+              },
+            ).inGridArea('fight'),
 
-              InkWell(
-                child: Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: Colors.red,
-                  ),
-                  child: Text(
-                    'Visionner les missions',
-                    style: Appstyle.menuTitre,
-                  ),
+            InkWell(
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: Colors.red,
                 ),
-                onTap: () {
-                  Navigator.pushNamed(context, '/quests');
-                  print("Tapped on Quest");
-                },
-              ).inGridArea('quests'),
+                child: Text(
+                  'Visionner les missions',
+                  style: Appstyle.menuTitre,
+                ),
+              ),
+              onTap: () {
+                Navigator.pushNamed(context, '/quests');
+                print("Tapped on Quest");
+              },
+            ).inGridArea('quests'),
 
-              InkWell(
-                child: Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: Colors.purple,
-                  ),
-                  child: Text(
-                    'Voir sa collection de carte',
-                    style: Appstyle.menuTitre,
-                  ),
+            InkWell(
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: Colors.purple,
                 ),
-                onTap: () {
-                  Navigator.pushNamed(context, '/cards');
-                  print("Tapped on Cards");
-                },
-              ).inGridArea('cards'),
+                child: Text(
+                  'Voir sa collection de carte',
+                  style: Appstyle.menuTitre,
+                ),
+              ),
+              onTap: () {
+                Navigator.pushNamed(context, '/cards');
+                print("Tapped on Cards");
+              },
+            ).inGridArea('cards'),
 
-              InkWell(
-                child: Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: Colors.blue,
-                  ),
-                  child: Text(
-                    'Consulter son profil',
-                    style: Appstyle.menuTitre,
-                  ),
+            InkWell(
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: Colors.blue,
                 ),
-                onTap: () {
-                  Navigator.pushNamed(context, '/profil');
-                  print("Tapped on Profil");
-                },
-              ).inGridArea('profil'),
+                child: Text('Consulter son profil', style: Appstyle.menuTitre),
+              ),
+              onTap: () {
+                Navigator.pushNamed(context, '/profil');
+                print("Tapped on Profil");
+              },
+            ).inGridArea('profil'),
 
-              InkWell(
-                child: Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: Colors.pink,
-                  ),
-                  child: Text(
-                    'Consulter ses paramètres',
-                    style: Appstyle.menuTitre,
-                  ),
+            InkWell(
+              child: Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: Colors.pink,
                 ),
-                onTap: () {
-                  Navigator.pushNamed(context, '/settings');
-                  print("Tapped on Settings");
-                },
-              ).inGridArea('param'),
-            ],
-          ),
+                child: Text(
+                  'Consulter ses paramètres',
+                  style: Appstyle.menuTitre,
+                ),
+              ),
+              onTap: () {
+                Navigator.pushNamed(context, '/settings');
+                print("Tapped on Settings");
+              },
+            ).inGridArea('param'),
+          ],
         ),
+      ),
     );
   }
 }
