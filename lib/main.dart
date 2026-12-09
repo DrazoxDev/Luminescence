@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_layout_grid/flutter_layout_grid.dart';
 import 'package:luminescence/AppStyle.dart';
 import 'package:luminescence/Collections/CollectionView.dart';
+import 'package:luminescence/Collections/cards_test_page.dart';
 import 'package:luminescence/Combat/FightFirstPage.dart';
 import 'package:luminescence/Gacha/GachaPage.dart';
 import 'package:luminescence/Missions/QuestsPage.dart';
@@ -27,18 +28,18 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       // Define named routes
       initialRoute: '/',
       routes: {
         '/': (context) => HomePage(),
+        '/pagetest': (context) => CardsTestPage(),
         '/cards': (context) => Collectionview(),
         '/profil': (context) => Profilpage(),
         '/gacha': (context) => Gachapage(),
         '/settings': (context) => Settingspage(),
         '/quests': (context) => Questspage(),
         '/fights': (context) => Fightfirstpage(),
-
-
       },
     );
   }
@@ -85,7 +86,10 @@ class HomePage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                     color: Colors.yellow,
                   ),
-                  child: Text('Participer à un combat', style: Appstyle.menuTitre),
+                  child: Text(
+                    'Participer à un combat',
+                    style: Appstyle.menuTitre,
+                  ),
                 ),
                 onTap: () {
                   Navigator.pushNamed(context, '/fights');
@@ -100,7 +104,10 @@ class HomePage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                     color: Colors.red,
                   ),
-                  child: Text('Visionner les missions', style: Appstyle.menuTitre),
+                  child: Text(
+                    'Visionner les missions',
+                    style: Appstyle.menuTitre,
+                  ),
                 ),
                 onTap: () {
                   Navigator.pushNamed(context, '/quests');
@@ -115,7 +122,10 @@ class HomePage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                     color: Colors.purple,
                   ),
-                  child: Text('Voir sa collection de carte', style: Appstyle.menuTitre),
+                  child: Text(
+                    'Voir sa collection de carte',
+                    style: Appstyle.menuTitre,
+                  ),
                 ),
                 onTap: () {
                   Navigator.pushNamed(context, '/cards');
@@ -130,7 +140,10 @@ class HomePage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                     color: Colors.blue,
                   ),
-                  child: Text('Consulter son profil', style: Appstyle.menuTitre),
+                  child: Text(
+                    'Consulter son profil',
+                    style: Appstyle.menuTitre,
+                  ),
                 ),
                 onTap: () {
                   Navigator.pushNamed(context, '/profil');
@@ -145,7 +158,10 @@ class HomePage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                     color: Colors.pink,
                   ),
-                  child: Text('Consulter ses paramètres', style: Appstyle.menuTitre),
+                  child: Text(
+                    'Consulter ses paramètres',
+                    style: Appstyle.menuTitre,
+                  ),
                 ),
                 onTap: () {
                   Navigator.pushNamed(context, '/settings');

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class Collectionview extends StatelessWidget{
+class Collectionview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -14,7 +14,7 @@ class Collectionview extends StatelessWidget{
         ),
         title: const Text('Collection'),
       ),
-      body: const Center(child: Text("Collection Page")),
+      body: const Center(child: Scaffold()),
     );
-  } 
+  }
 }
