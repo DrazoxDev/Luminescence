@@ -173,6 +173,7 @@ class HomePage extends StatelessWidget {
               ).inGridArea('param'),
             ],
           ),
+        ),
     );
   }
 }
