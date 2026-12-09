@@ -33,7 +33,7 @@ class MainApp extends StatelessWidget {
       initialRoute: '/',
       routes: {
         '/': (context) => HomePage(),
-        '/pagetest': (context) => CardsTestPage(),
+        '/pagetest': (context) => const CardsTestPage(),
         '/cards': (context) => Collectionview(),
         '/profil': (context) => Profilpage(),
         '/gacha': (context) => Gachapage(),
@@ -48,9 +48,12 @@ class MainApp extends StatelessWidget {
 class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
+    return Scaffold(
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: () => Navigator.pushNamed(context, '/pagetest'),
+          icon: const Icon(Icons.storage),
+          label: const Text('Tester la base'),
+        ),
         body: Container(
           padding: EdgeInsets.all(10),
           child: LayoutGrid(
@@ -170,8 +173,6 @@ class HomePage extends StatelessWidget {
               ).inGridArea('param'),
             ],
           ),
-        ),
-      ),
     );
   }
 }
