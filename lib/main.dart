@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_layout_grid/flutter_layout_grid.dart';
 import 'package:luminescence/AppStyle.dart';
@@ -17,21 +19,23 @@ import 'package:window_manager/window_manager.dart';
 //   runApp(const MainApp());
 // }
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(
     url: 'https://hcipjhebepaaeqxordxj.supabase.co',
     publishableKey: 'sb_publishable_nqIJ_feh-ZZ-KTqXMktykQ_vaP1uY0K',
   );
-  WidgetsFlutterBinding.ensureInitialized();
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
+    final window = WindowManager.instance.getCurrent()!;
 
-  final window = WindowManager.instance.getCurrent()!;
+    window.titleBarStyle = TitleBarStyle.hidden; // enlève la barre de titre
+    window.isFullScreen = true; // d'abord le plein écran
+    window.isResizable = false; // puis on bloque le redimensionnement
+    window.isMaximizable = false;
+    window.isMinimizable = false;
+    window.show();
+    window.focus();
+  }
 
-  window.titleBarStyle = TitleBarStyle.hidden; // enlève la barre de titre
-  window.isFullScreen = true; // d'abord le plein écran
-  window.isResizable = false; // puis on bloque le redimensionnement
-  window.isMaximizable = false;
-  window.isMinimizable = false;
-  window.show();
-  window.focus();
   runApp(MainApp());
 }
 
