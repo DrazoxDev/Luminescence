@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:luminescence/Cartes/Card.dart' as game_cards;
 import 'package:luminescence/Cartes/card_data.dart';
 
 import 'Pull.dart';
@@ -12,30 +11,17 @@ class Gachapage extends StatefulWidget {
 
 class _GachapageState extends State<Gachapage> {
   final Pull pull = Pull();
+  var cardsPull;
   List<GameCardData> cardsPulled = [];
-  bool hasPulledCards = false;
-  bool isPulling = false;
 
+  // Future<List<GameCardData>> onPullCards(int number) async {
+  //   List<GameCardData> cards = await pull.pullCards(number);
+  //   return cards;
+  // }
   Future<void> onPullCards(int number) async {
-    setState(() => isPulling = true);
-
-    try {
-      final cards = await pull.pullCards(number);
-      print(cards);
-      if (!mounted) return;
-
-      setState(() {
-        cardsPulled = cards;
-        hasPulledCards = cardsPulled.isNotEmpty;
-        isPulling = false;
-      });
-    } catch (error) {
-      if (!mounted) return;
-
-      setState(() => isPulling = false);
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Le tirage a échoué : $error')));
-    }
+    List<GameCardData> cards = await pull.pullCards(number);
+    cardsPulled = cards;
+    print(cardsPulled);
   }
 
   @override
@@ -52,59 +38,38 @@ class _GachapageState extends State<Gachapage> {
         title: const Text('Invoquer'),
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsetsGeometry.all(100),
         child: Center(
           child: Container(
-            width: double.infinity,
             decoration: BoxDecoration(
               color: Colors.grey,
               border: Border.all(color: Colors.black, width: 2),
             ),
-            padding: const EdgeInsets.all(10),
+            padding: EdgeInsets.all(10),
             child: Column(
               children: [
-                Expanded(
-                  child: isPulling
-                      ? const Center(child: CircularProgressIndicator())
-                      : hasPulledCards
-                      ? GridView.builder(
-                          padding: const EdgeInsets.all(12),
-                          gridDelegate:
-                              const SliverGridDelegateWithMaxCrossAxisExtent(
-                                maxCrossAxisExtent: 300,
-                                mainAxisSpacing: 16,
-                                crossAxisSpacing: 16,
-                                childAspectRatio: 0.68,
-                              ),
-                          itemCount: cardsPulled.length,
-                          itemBuilder: (context, index) {
-                            return game_cards.GameCard(
-                              card: cardsPulled[index],
-                            );
-                          },
-                        )
-                      : Center(
-                          child: Image.asset(
-                            'lib/assets/images/bosster_defaut.png',
-                            width: 300,
-                            height: 500,
-                            fit: BoxFit.contain,
-                          ),
-                        ),
+                Image.asset(
+                  'lib/assets/images/bosster_defaut.png',
+                  width: 300,
+                  height: 500,
+                  fit: BoxFit.contain,
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ElevatedButton(
-                      onPressed: isPulling ? null : () => onPullCards(1),
-                      child: const Text('Tirer une carte'),
+                Center(
+                  child: Container(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        ElevatedButton(
+                          onPressed: () => onPullCards(1),
+                          child: Text("Tirer une carte"),
+                        ),
+                        ElevatedButton(
+                          onPressed: () {},
+                          child: Text("Tirer 10 cartes"),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    ElevatedButton(
-                      onPressed: isPulling ? null : () => onPullCards(10),
-                      child: const Text('Tirer 10 cartes'),
-                    ),
-                  ],
+                  ),
                 ),
               ],
             ),
