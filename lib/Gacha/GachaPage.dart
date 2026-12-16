@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:luminescence/Cartes/Card.dart' as game_cards;
 import 'package:luminescence/Cartes/card_data.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'Pull.dart';
 
@@ -21,7 +22,20 @@ class _GachapageState extends State<Gachapage> {
 
     try {
       final cards = await pull.pullCards(number);
-      print(cards);
+      final quantities = <String, int>{};
+      for (final card in cards) {
+        quantities.update(
+          card.id.toString(),
+          (quantity) => quantity + 1,
+          ifAbsent: () => 1,
+        );
+      }
+
+      await Supabase.instance.client.rpc(
+        'add_cards_to_collection',
+        params: {'card_quantities': quantities},
+      );
+
       if (!mounted) return;
 
       setState(() {

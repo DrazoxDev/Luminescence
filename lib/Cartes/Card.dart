@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import 'card_data.dart';
 
 class GameCard extends StatelessWidget {
-  const GameCard({super.key, required this.card});
+  const GameCard({super.key, required this.card, this.quantity = 1});
 
   final GameCardData card;
+  final int quantity;
 
   Color get _rarityColor => switch (card.rarity) {
     1 => const Color(0xFF8A9A9A),
@@ -47,6 +48,14 @@ class GameCard extends StatelessWidget {
                   ),
                 ),
               ),
+              if (quantity > 1)
+                Text(
+                  '×$quantity',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
             ],
           ),
           const SizedBox(height: 8),

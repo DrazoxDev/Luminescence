@@ -28,13 +28,20 @@ Pour les liens de confirmation, vérifie l'URL de site dans **Authentication > U
 
 Au démarrage, l'application attend l'événement initial de Supabase Auth. Si Supabase restaure une session, le menu s'affiche sans ressaisir le mot de passe. Sinon, la page de connexion est affichée. Le bouton de déconnexion efface la session et ramène à cette page.
 
-## Page Collection provisoire
+## Enregistrer les cartes et consulter la collection
 
-La page accessible depuis le menu est volontairement un écran vide avec un message. Elle ne lit aucune table Supabase et ne constitue pas encore une collection fonctionnelle. Elle sert uniquement à garder la navigation compilable pendant que l'authentification est mise en place.
+- Avant un tirage, `Pull` charge les cartes et leur identifiant `Card.id`.
+- Après le tirage, `GachaPage` regroupe les copies par identifiant et appelle la fonction SQL `add_cards_to_collection`. L'opération augmente la quantité sans perdre les copies déjà obtenues.
+- La page Collection lit les lignes appartenant à `auth.currentUser.id`, joint les données de `Card`, puis affiche une carte avec son nombre de copies.
+- La base vérifie aussi le propriétaire avec RLS ; le filtre Flutter seul ne protège pas les données.
 
-## À propos de la future collection
+### Configuration obligatoire dans Supabase
 
-L'authentification identifie le joueur, mais ne rend pas encore sa collection personnelle. La table de collection devra ensuite associer chaque carte à l'identifiant Auth du propriétaire, et ses politiques Row Level Security devront empêcher un joueur de lire ou modifier les cartes d'un autre.
+Le dépôt contient le script [collection_setup.sql](./collection_setup.sql). Exécute-le une seule fois dans **Supabase Dashboard > SQL Editor**. Il ajoute `user_id` à la table existante `Collection`, définit les politiques RLS par propriétaire et crée la fonction d'ajout atomique. Il remplace les anciennes policies de `Collection` afin qu'une règle permissive existante ne rende pas les collections publiques.
+
+Le script tente de rattacher les anciennes lignes au joueur via `Player.collection_id`. Les lignes qui n'ont pas de propriétaire correspondant restent sans propriétaire et ne seront pas visibles. Le code de l'application utilise désormais `Collection.user_id`; l'ancienne colonne `Player.collection_id` n'est pas utilisée pour les nouveaux tirages.
+
+Après l'exécution, connecte-toi, tire une carte, puis ouvre **Collection**. En cas d'échec, l'application affiche l'erreur Supabase. Si tu as déjà des policies personnalisées qui doivent être conservées, examine-les avant d'exécuter le script : il remplace les policies de `Collection`.
 
 ## Références
 

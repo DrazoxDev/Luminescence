@@ -1,77 +1,42 @@
 import 'dart:math';
-import 'dart:async';
 
-import 'package:flutter/material.dart';
-import 'package:luminescence/Gacha/GachaPage.dart';
+import 'package:luminescence/Cartes/card_data.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../Cartes/Card.dart' as game_cards;
-import '../Cartes/card_data.dart';
-
-class Pull{
-  late  List<GameCardData> cardsPulled = [];
-  final Random randomNum = Random();
-  late Future<List<GameCardData>> _cardsFuture;
-  late int pulledCard;
-  bool isPulling = false;
-
-  Pull() {
-    // super.initState();
-    _cardsFuture = _loadCards();
-  }
+class Pull {
+  final Random _random = Random();
+  late final Future<List<GameCardData>> _cardsFuture = _loadCards();
 
   Future<List<GameCardData>> _loadCards() async {
-  final rows = await Supabase.instance.client
-      .from('Card')
-      .select('name, attack, life, rarity, description')
-      .order('rarity')
-      .limit(50);
-  return rows
-      .map((row) => GameCardData.fromMap(Map<String, dynamic>.from(row)))
-      .toList(growable: false);
+    final rows = await Supabase.instance.client
+        .from('Card')
+        .select('id, name, attack, life, rarity, description')
+        .order('rarity')
+        .limit(50);
+
+    return rows
+        .map((row) => GameCardData.fromMap(Map<String, dynamic>.from(row)))
+        .toList(growable: false);
   }
 
-  void _reloadCards() {
-      _cardsFuture = _loadCards();
-  }
-
-
-  Future<GameCardData> pullCard() async{
-    List listCard = [];
-    listCard = await _cardsFuture;
-
-    if (listCard.isEmpty){
-      throw new Exception("Aucune carte n'est disponible");
-    }
-    
-    pulledCard = randomNum.nextInt(listCard.length);
-    return listCard[pulledCard];
-  }
-
-  Future<List<GameCardData>> pullCards(int nbrCardsPull) async{
-    List<GameCardData> cardsPulled = [];
-    List listCard = [];
-    GameCardData cardPulled;
-    
-    listCard = await _cardsFuture;
-
-    if (listCard.isEmpty) {
-      throw Exception("Aucune carte n'est disponible");
+  Future<List<GameCardData>> pullCards(int numberOfCards) async {
+    if (numberOfCards < 1) {
+      throw ArgumentError.value(
+        numberOfCards,
+        'numberOfCards',
+        'Le nombre de cartes doit être supérieur à zéro.',
+      );
     }
 
-    for (int i=0 ; i < nbrCardsPull ; i++){
-      pulledCard = randomNum.nextInt(listCard.length);
-      cardPulled = listCard[pulledCard];
-      cardsPulled.add(cardPulled);
+    final cards = await _cardsFuture;
+    if (cards.isEmpty) {
+      throw StateError('Aucune carte n’est disponible pour le tirage.');
     }
-    
-    return cardsPulled;
-  }
 
-
-  @override
-  Widget build(BuildContext context) {
-    // TODO: implement build
-    throw UnimplementedError();
+    return List.generate(
+      numberOfCards,
+      (_) => cards[_random.nextInt(cards.length)],
+      growable: false,
+    );
   }
 }

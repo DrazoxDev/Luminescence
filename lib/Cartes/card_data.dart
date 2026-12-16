@@ -1,5 +1,6 @@
 class GameCardData {
   const GameCardData({
+    required this.id,
     required this.name,
     required this.attack,
     required this.life,
@@ -7,6 +8,7 @@ class GameCardData {
     required this.description,
   });
 
+  final int id;
   final String name;
   final int attack;
   final int life;
@@ -15,6 +17,7 @@ class GameCardData {
 
   factory GameCardData.fromMap(Map<String, dynamic> row) {
     return GameCardData(
+      id: _requiredInt(row, 'id'),
       name: _requiredString(row, 'name'),
       attack: _requiredInt(row, 'attack'),
       life: _requiredInt(row, 'life'),

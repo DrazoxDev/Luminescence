@@ -23,7 +23,7 @@ class _CardsTestPageState extends State<CardsTestPage> {
   Future<List<GameCardData>> _loadCards() async {
     final rows = await Supabase.instance.client
         .from('Card')
-        .select('name, attack, life, rarity, description')
+        .select('id, name, attack, life, rarity, description')
         .order('rarity')
         .limit(50);
 
@@ -94,9 +94,10 @@ class _CardsTestPageState extends State<CardsTestPage> {
               child: Padding(
                 padding: EdgeInsets.all(24),
                 child: Text(
-                  'Aucune carte visible depuis l’application. '
-                  'Si la table contient des lignes, vérifie la policy SELECT '
-                  'RLS pour le rôle anon.',
+                  'Aucune carte n’est visible avec la session actuelle. '
+                  'Vérifie d’abord que la table Card contient des lignes. '
+                  'Si oui, vérifie le droit SELECT et la policy RLS pour le '
+                  'rôle authenticated.',
                   textAlign: TextAlign.center,
                 ),
               ),
