@@ -10,6 +10,7 @@ import 'package:luminescence/Collections/cards_test_page.dart';
 import 'package:luminescence/Combat/FightFirstPage.dart';
 import 'package:luminescence/Gacha/GachaPage.dart';
 import 'package:luminescence/Missions/QuestsPage.dart';
+import 'package:luminescence/User/AuthPage.dart';
 import 'package:luminescence/User/ProfilPage.dart';
 import 'package:luminescence/User/SettingsPage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -24,8 +25,14 @@ Future<void> main() async {
     url: 'https://hcipjhebepaaeqxordxj.supabase.co',
     publishableKey: 'sb_publishable_nqIJ_feh-ZZ-KTqXMktykQ_vaP1uY0K',
   );
+  runApp(const MainApp());
+
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
-    final window = WindowManager.instance.getCurrent()!;
+    await WidgetsBinding.instance.endOfFrame;
+    final window = WindowManager.instance.getCurrent();
+    if (window == null) {
+      throw StateError('La fenêtre Windows n’est pas encore disponible.');
+    }
 
     window.titleBarStyle = TitleBarStyle.hidden; // enlève la barre de titre
     window.isFullScreen = true; // d'abord le plein écran
@@ -35,8 +42,6 @@ Future<void> main() async {
     window.show();
     window.focus();
   }
-
-  runApp(MainApp());
 }
 
 class MainApp extends StatelessWidget {
@@ -48,9 +53,9 @@ class MainApp extends StatelessWidget {
       // Define named routes
       initialRoute: '/',
       routes: {
-        '/': (context) => HomePage(),
+        '/': (context) => const _AuthGate(),
         '/pagetest': (context) => const CardsTestPage(),
-        '/cards': (context) => Collectionview(),
+        '/cards': (context) => const CollectionTestPage(),
         '/profil': (context) => Profilpage(),
         '/gacha': (context) => Gachapage(),
         '/settings': (context) => Settingspage(),
@@ -61,10 +66,72 @@ class MainApp extends StatelessWidget {
   }
 }
 
+class _AuthGate extends StatelessWidget {
+  const _AuthGate();
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<AuthState>(
+      stream: Supabase.instance.client.auth.onAuthStateChange,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Scaffold(
+            body: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: SelectableText(
+                  'Impossible de vérifier la session Supabase : '
+                  '${snapshot.error}',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+          );
+        }
+
+        if (!snapshot.hasData) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        }
+
+        return snapshot.data!.session == null
+            ? const AuthPage()
+            : const HomePage();
+      },
+    );
+  }
+}
+
 class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Luminescence'),
+        actions: [
+          IconButton(
+            tooltip: 'Se déconnecter',
+            icon: const Icon(Icons.logout),
+            onPressed: () async {
+              try {
+                await Supabase.instance.client.auth.signOut();
+              } on AuthException catch (error) {
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(error.message)));
+              } catch (error) {
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Déconnexion impossible : $error')),
+                );
+              }
+            },
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.pushNamed(context, '/pagetest'),
         icon: const Icon(Icons.storage),
